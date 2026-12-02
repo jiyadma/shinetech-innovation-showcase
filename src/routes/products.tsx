@@ -6,6 +6,7 @@ import staticImg from "@/assets/product-static.jpg";
 import servicesImg from "@/assets/product-services.jpg";
 import ball from "@/assets/valve-ball.jpg";
 import butterfly from "@/assets/valve-butterfly.jpg";
+import electricalImg from "@/assets/product-electrical.jpg";
 import check from "@/assets/valve-check.jpg";
 import gate from "@/assets/valve-gate.jpg";
 import globe from "@/assets/valve-globe.jpg";
@@ -17,9 +18,9 @@ export const Route = createFileRoute("/products")({
   head: () => ({
     meta: [
       { title: "Our Products | Shinetech Innovate FZE LLC" },
-      { name: "description", content: "Valves and actuation, control and automation, field instruments, static and mechanical equipment, and special services for oil & gas." },
+      { name: "description", content: "Valves and actuation, control and automation, electrical products, field instruments, static and process equipment, and special services for oil & gas." },
       { property: "og:title", content: "Our Products | Shinetech Innovate" },
-      { property: "og:description", content: "Industrial valves, actuators, field instruments, automation and mechanical equipment." },
+      { property: "og:description", content: "Industrial valves, actuators, field instruments, automation, electrical and process equipment." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -30,8 +31,9 @@ export const Route = createFileRoute("/products")({
 const categories = [
   { id: "valves", n: "01", name: "Valves – Actuation & Control" },
   { id: "automation", n: "02", name: "Control & Automation" },
-  { id: "static", n: "03", name: "Static & Mechanical" },
-  { id: "services", n: "04", name: "Special Services" },
+  { id: "electrical", n: "03", name: "Electrical" },
+  { id: "static", n: "04", name: "Static and Process Equipments" },
+  { id: "services", n: "05", name: "Special Services" },
 ];
 
 const valves = [
@@ -57,6 +59,17 @@ const fieldInstruments = [
   { title: "Flow Instruments", text: "Orifice, venturi, Coriolis, magnetic, ultrasonic, turbine and vortex flowmeters." },
 ];
 
+const electrical = [
+  "Junction Boxes",
+  "Cables",
+  "Patches",
+  "Cable trays and glands",
+  "Ex lights",
+  "Local control panels",
+  "Solar lights systems",
+  "Circuit breakers and relays",
+];
+
 function SpecList({ items }: { items: readonly string[] }) {
   return (
     <ul className="grid gap-x-8 pt-4 sm:grid-cols-2">
@@ -72,7 +85,7 @@ function SpecList({ items }: { items: readonly string[] }) {
 
 function Feature({ id, n, title, img, reverse, children }: { id: string; n: string; title: string; img: string; reverse?: boolean; children: ReactNode }) {
   return (
-    <div id={id} className="scroll-mt-28 grid items-start gap-12 md:grid-cols-12">
+    <div id={id} className="scroll-mt-40 grid items-start gap-12 md:grid-cols-12">
       <Reveal className={`md:col-span-6 ${reverse ? "md:order-2 md:col-start-7" : ""}`}>
         <div className="relative overflow-hidden">
           <img src={img} alt={title} className="aspect-[4/5] w-full object-cover" width={1024} height={1024} loading="lazy" />
@@ -168,6 +181,16 @@ function Products() {
         </Feature>
       </section>
 
+      <section className="mx-auto max-w-7xl px-6 py-28 md:py-36">
+        <Feature id="electrical" n="03" title="Electrical" img={electricalImg}>
+          <p>
+            Essential products used to generate, transmit, distribute and utilize electrical power
+            efficiently — from hazardous-area wiring accessories to protection and control gear.
+          </p>
+          <SpecList items={electrical} />
+        </Feature>
+      </section>
+
       {/* Field instruments */}
       <section className="bg-navy-deep py-28 md:py-36">
         <div className="mx-auto max-w-7xl px-6">
@@ -186,21 +209,39 @@ function Products() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-28 md:py-36">
-        <Feature id="static" n="03" title="Static & Mechanical" img={staticImg}>
+        <Feature id="static" n="04" title="Static and Process Equipments" img={staticImg} reverse>
           <p>
             Storage tanks, pipelines, pressure vessels, heat exchangers and compressors are the
-            backbone of oil and gas operations. We supply a comprehensive range for upstream,
-            midstream and downstream facilities — built for integrity and long service life.
+            backbone of oil and gas operations. Alongside them we supply process equipment — from
+            heater treaters and separators to desalter and flow metering systems — built for
+            integrity and long service life.
           </p>
           <SpecList
-            items={["Pipes (line pipe, seamless, welded)", "Metal and non-metallic pipes", "Gaskets, bolting & fasteners", "Flanges & pipe fittings", "Safety relief valves", "Tank terminal products & level gauges"]}
+            items={[
+              "Heater Treater",
+              "3 Phase Separator",
+              "GDU",
+              "Indirect and Direct Bath Heaters",
+              "Flow Metering System",
+              "Integrated Wellhead Control Panels",
+              "Process Filters",
+              "Desalter System",
+              "Pipes (line, welded, seamless etc.)",
+              "Metal and non-metallic pipes",
+              "Manual Valves (all types)",
+              "Special valves (API 6A, nozzle, steam services, SBB & DBB valves – slimline & modular type)",
+              "Flanges & Pipe Fittings",
+              "Gaskets, bolting & fasteners",
+              "Safety relief valves",
+              "Tank Terminal Products – relief valves, tank breather / blanketing valves, vacuum breaker valves, flame arrester, emergency vent cover etc.",
+            ]}
           />
         </Feature>
       </section>
 
       <section className="bg-muted">
         <div className="mx-auto max-w-7xl px-6 py-28 md:py-36">
-          <Feature id="services" n="04" title="Special Services" img={servicesImg} reverse>
+          <Feature id="services" n="05" title="Special Services" img={servicesImg}>
             <p>
               Specialised offerings tailored to the industry — from engineering support and site
               services to commissioning, maintenance and regulatory compliance.
@@ -208,10 +249,14 @@ function Products() {
             <SpecList
               items={[
                 "Valve & instrument repair and refurbishment",
-                "Commissioning and start-up support",
+                "Major brands OEM spare sourcing",
+                "Commissioning and troubleshooting support for all kinds of instrumentation projects",
+                "Engineering & consultancy study for FEED design, SIL calculations etc.",
                 "Engineering, sizing and selection",
+                "System integrations and support",
+                "Project management services",
+                "Business development and consultancy support",
                 "Fire and gas mapping & consultancy",
-                "Project management & procurement",
                 "Testing, inspection and certification",
               ]}
             />

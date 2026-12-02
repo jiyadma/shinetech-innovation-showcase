@@ -24,7 +24,6 @@ import power from "@/assets/industry-power.jpg";
 import hydrogen from "@/assets/industry-hydrogen.jpg";
 import valveActuator from "@/assets/product-valve-actuator.jpg";
 import { CtaBand, SectionHeader, SlashMark } from "@/components/site/PageHero";
-import { ClientMarquee } from "@/components/site/ClientLogos";
 import { Reveal } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/")({
@@ -262,27 +261,6 @@ function Index() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Clients */}
-      <section className="py-24 md:py-32">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <SectionHeader title="Our Major Clients" />
-            <Reveal className="max-w-md">
-              <p className="text-lg leading-relaxed text-muted-foreground">
-                Energy majors and EPC contractors trust us for tailored solutions, efficiency and integrity.
-              </p>
-              <Link to="/clients" className="group mt-5 inline-flex items-center gap-2 text-sm font-bold text-navy hover:text-gold">
-                <span className="link-underline">View all clients</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Reveal>
-          </div>
-        </div>
-        <div className="mt-16">
-          <ClientMarquee />
         </div>
       </section>
 
