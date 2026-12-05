@@ -2,8 +2,8 @@
 export const company = {
   name: "Shinetech Innovate FZE LLC",
   short: "Shinetech",
-  phone: "+971 54 137 2737",
-  phoneHref: "tel:+971541372737",
+  phone: "+971 54 137 2787",
+  phoneHref: "tel:+971541372787",
   email: "sales@shinetechinnovate.com",
   address: "CWS-1 V - 226268, 26th Floor, Amber Gem Tower, Ajman",
   hours: "Sunday – Thursday, 9:00 – 18:00",
